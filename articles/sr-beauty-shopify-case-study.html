@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- @seo --><title>SR Beauty Shopify Case Study: A 4,000+ Product Store</title>
+<meta name="description" content="How I built a custom Shopify storefront for SR Beauty, bringing a 4,000+ product catalog and B2B and B2C shopping requirements into one responsive store.">
+<link rel="canonical" href="https://ghufranafzal.com/articles/sr-beauty-shopify-case-study.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SR Beauty Shopify Case Study: A 4,000+ Product Store">
+<meta property="og:description" content="How I built a custom Shopify storefront for SR Beauty, bringing a 4,000+ product catalog and B2B and B2C shopping requirements into one responsive store.">
+<meta property="og:url" content="https://ghufranafzal.com/articles/sr-beauty-shopify-case-study.html">
+<meta property="og:image" content="https://ghufranafzal.com/assets/img/hero-portrait.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SR Beauty Shopify Case Study: A 4,000+ Product Store","description":"How I built a custom Shopify storefront for SR Beauty, bringing a 4,000+ product catalog and B2B and B2C shopping requirements into one responsive store.","datePublished":"2026-11-10","author":{"@type":"Person","name":"Ghufran Afzal"},"mainEntityOfPage":"https://ghufranafzal.com/articles/sr-beauty-shopify-case-study.html"}</script><!-- @/seo -->
+<!-- @head --><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/svg+xml" href="../assets/svg/g-icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F7F7F8">
+<script>document.documentElement.classList.add('js')</script><!-- @/head -->
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/content.css">
+</head>
+<body>
+  <!-- @header --><!-- ============ 1) PRIMARY HEADER (normal flow) ============ -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <div class="header_wrapper">
+        <a href="../" class="header_logo" aria-label="Ghufran Afzal — home">
+          <img class="header_logo-icon" src="../assets/svg/ghufran-afzal-logo.svg" alt="" width="120" height="24">
+        </a>
+        <nav class="header_nav" aria-label="Primary">
+          <ul class="header_nav-list">
+          <li><a href="../" class="header_nav-link">Home</a></li>
+          <li><a href="../about-us.html" class="header_nav-link">About</a></li>
+          <li><a href="../projects.html" class="header_nav-link">Projects</a></li>
+          <li><a href="../articles.html" class="header_nav-link" aria-current="page">Articles</a></li>
+          <li><a href="../contact.html" class="header_nav-link">Contact</a></li>
+          </ul>
+        </nav>
+        <a href="../contact.html" class="header_cta">Let's talk <svg class="header_cta-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="header_toggle" data-menu-toggle aria-label="Toggle menu" aria-expanded="false" aria-controls="headerMobileOverlay">
+          <span class="header_toggle-bar"></span>
+          <span class="header_toggle-bar"></span>
+          <span class="header_toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 2) GHOST STICKY HEADER (fixed, hidden until scrolled) ============ -->
+  <header class="header-ghost" id="ghostHeader" aria-hidden="true" inert>
+    <div class="header_wrapper">
+      <a href="../" class="header_logo" aria-label="Ghufran Afzal — home">
+        <img class="header_logo-icon" src="../assets/svg/ghufran-afzal-logo.svg" alt="" width="120" height="24">
+      </a>
+      <nav class="header_nav" aria-label="Primary (sticky)">
+        <ul class="header_nav-list">
+          <li><a href="../" class="header_nav-link">Home</a></li>
+          <li><a href="../about-us.html" class="header_nav-link">About</a></li>
+          <li><a href="../projects.html" class="header_nav-link">Projects</a></li>
+          <li><a href="../articles.html" class="header_nav-link" aria-current="page">Articles</a></li>
+          <li><a href="../contact.html" class="header_nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="../contact.html" class="header_cta">Let's talk <svg class="header_cta-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="header_toggle" data-menu-toggle aria-label="Toggle menu" aria-expanded="false" aria-controls="headerMobileOverlay">
+          <span class="header_toggle-bar"></span>
+          <span class="header_toggle-bar"></span>
+          <span class="header_toggle-bar"></span>
+        </button>
+    </div>
+  </header>
+
+  <!-- ============ SHARED MOBILE POPUP ============ -->
+  <div class="header_mobile-overlay" id="headerMobileOverlay">
+    <div class="header_mobile-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <ul class="header_mobile-list">
+        <li class="header_mobile-item"><a href="../" class="header_mobile-link">Home</a></li>
+        <li class="header_mobile-item"><a href="../about-us.html" class="header_mobile-link">About</a></li>
+        <li class="header_mobile-item"><a href="../projects.html" class="header_mobile-link">Projects</a></li>
+        <li class="header_mobile-item"><a href="../articles.html" class="header_mobile-link" aria-current="page">Articles</a></li>
+        <li class="header_mobile-item"><a href="../contact.html" class="header_mobile-link">Contact</a></li>
+      </ul>
+      <div class="header_mobile-footer">
+        <a href="../contact.html" class="header_mobile-cta">Let's talk <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div><!-- @/header -->
+  <div class="read-progress" data-read-progress aria-hidden="true"></div>
+  <main id="main">
+    <article class="article">
+      <div class="container container--narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../articles.html">Articles</a><span aria-hidden="true">/</span><span aria-current="page">Case studies</span></nav>
+        <header class="article-head" data-animate-group data-animate-threshold="0.2">
+          <span class="pill pill--badge" data-animate="fade-up">Case studies</span>
+          <h1 class="article-head__heading" data-animate="fade-up">SR Beauty Shopify Case Study: A 4,000+ Product Store</h1>
+          <p class="article-head__text" data-animate="fade-up">How I built a custom Shopify storefront for SR Beauty, bringing a 4,000+ product catalog and B2B and B2C shopping requirements into one responsive store.</p>
+          <p class="article-head__meta" data-animate="fade-up"><span>By Ghufran Afzal</span><span aria-hidden="true">·</span><time datetime="2026-11-10">Nov 10, 2026</time><span aria-hidden="true">·</span><span>3 min read</span></p>
+        </header>
+        <nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#the-project-brief">The project brief</a></li><li><a href="#the-main-challenge-scale-and-two-audiences">The main challenge: scale and two audiences</a></li><li><a href="#building-a-custom-shopify-theme">Building a custom Shopify theme</a></li><li><a href="#supporting-b2b-and-b2c-shopping">Supporting B2B and B2C shopping</a></li><li><a href="#product-and-collection-experiences">Product and collection experiences</a></li><li><a href="#project-outcomes">Project outcomes</a></li><li><a href="#takeaways-for-large-shopify-catalogs">Takeaways for large Shopify catalogs</a></li></ol></nav>
+        <div class="prose prose--article">
+<p>Building a Shopify store for a large catalog is a different challenge from launching a small, single-audience storefront. For SR Beauty, the brief combined more than 4,000 products, business and consumer customers, and custom functionality in one store. I built a custom Shopify theme and storefront around those requirements.</p>
+<p>This case study covers the project scope, the storefront structure, and the outcomes documented for the launch. You can also see the full <a href="../projects/sr-beauty.html">SR Beauty Shopify project</a> and visit the <a href="https://srbeautyshop.be" target="_blank" rel="noopener noreferrer">live store</a>.</p>
+<h2 id="the-project-brief">The project brief</h2>
+<p>SR Beauty needed a storefront that could support a catalog of 4,000+ products and serve both B2B and B2C customers. The work included custom Shopify theme development, full storefront development, responsive UI and UX, and business-specific functionality. The store also needed a maintainable structure for a substantial product range.</p>
+<p>The brief was not simply to reskin a standard Shopify theme. The storefront architecture, page templates, and customer experience needed to work together around the size of the catalog and the two customer audiences.</p>
+<h2 id="the-main-challenge-scale-and-two-audiences">The main challenge: scale and two audiences</h2>
+<p>A catalog with thousands of products makes organization and navigation central to the shopping experience. Customers need a clear way to move through products and collections, and the interface needs to remain usable across screen sizes. At the same time, a B2B and B2C store has to accommodate different purchasing contexts without making the overall storefront feel disconnected.</p>
+<p>The challenge was to bring these requirements together in one cohesive Shopify storefront while keeping the codebase structured for ongoing maintenance.</p>
+<h2 id="building-a-custom-shopify-theme">Building a custom Shopify theme</h2>
+<p>I developed the storefront from the ground up with a custom Shopify theme. Rather than relying on an off-the-shelf layout, I shaped the store architecture around SR Beauty’s catalog and business requirements. The implementation included custom product and collection page templates, reusable theme sections, and tailored functionality across the storefront.</p>
+<p>Reusable components helped establish a consistent interface across pages while leaving room for the store’s specific requirements. This gave the project a flexible foundation that could support its current catalog and future store updates.</p>
+<h2 id="supporting-b2b-and-b2c-shopping">Supporting B2B and B2C shopping</h2>
+<p>The storefront needed to bring business and consumer shopping into the same Shopify experience. I implemented functionality for both audiences and structured the storefront to support the requirements of each. The goal was a coherent store where customers could browse a large range of products and use an experience suited to the business model.</p>
+<h2 id="product-and-collection-experiences">Product and collection experiences</h2>
+<p>Product and collection templates are important parts of a large-catalog Shopify store. For SR Beauty, custom templates and storefront structure supported the presentation and discovery of a catalog exceeding 4,000 products. Responsive layouts carried that experience across desktop and mobile, while customized navigation and product discovery helped organize the shopping journey.</p>
+<p>The project combined front-end design with Shopify Liquid development and custom functionality. That meant treating the catalog, templates, and customer experience as connected parts of one system.</p>
+<h2 id="project-outcomes">Project outcomes</h2>
+<p>The completed project delivered a custom Shopify storefront built from scratch, with a catalog structure for 4,000+ products and a unified B2B and B2C shopping experience. The store launched with custom product and collection templates, reusable sections, responsive layouts, and business-specific functionality.</p>
+<p>No conversion or speed metrics are published for this project, so the results here focus on the delivered scope: a complete custom storefront designed around the store’s catalog and customer requirements.</p>
+<h2 id="takeaways-for-large-shopify-catalogs">Takeaways for large Shopify catalogs</h2>
+<p>For a store with thousands of products, theme choice is only one part of the decision. Catalog structure, collection navigation, reusable templates, responsive behavior, and business-specific requirements all affect how well the storefront works. When a standard preset cannot cover those needs, custom Shopify theme development can provide a closer fit while keeping the store maintainable.</p>
+<p>SR Beauty brought those considerations together in one project: custom theme development for a large catalog, dual B2B and B2C requirements, and a responsive storefront. Read more about the <a href="../projects/sr-beauty.html">SR Beauty project</a>, explore my other <a href="shopify-theme-developer-seven-official-themes.html">Shopify theme contributions</a>, or <a href="../contact.html">contact me about your Shopify store</a>.</p>
+        </div>
+        <ul class="chips chips--tags" aria-label="Tags"><li>Shopify case study</li><li>custom Shopify theme</li><li>B2B</li><li>B2C</li><li>large catalog</li></ul>
+        <aside class="author-box">
+          <img src="../assets/img/hero-portrait.webp" alt="" width="64" height="64" loading="lazy">
+          <div><strong>Ghufran Afzal</strong><p>Shopify developer building fast, conversion-focused storefronts. <a href="../contact.html">Work with me</a>.</p></div>
+        </aside>
+      </div>
+      <div class="container">
+        <section class="related"><h2 class="related__heading">Keep reading</h2><div class="post-grid"><article class="post-card post-card--case" data-item data-category="case-studies" data-search="building a reliable shopify supplier feed integration how i built and deployed an automated supplier integration for shopify, with separate product and inventory workers, feed safeguards, and scheduled vps services. shopify python automation inventory integration case studies">
+          <div class="post-card__top"><span class="pill pill--light">Case studies</span><span class="post-card__read">6 min read</span></div>
+          <h3 class="post-card__title"><a class="post-card__link" href="../articles/shopify-supplier-feed-sync.html">Building a reliable Shopify supplier feed integration</a></h3>
+          <p class="post-card__text">How I built and deployed an automated supplier integration for Shopify, with separate product and inventory workers, feed safeguards, and scheduled VPS services.</p>
+          <div class="post-card__foot"><time datetime="2026-11-03">Nov 3, 2026</time><span class="post-card__go">Read <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </article><article class="post-card post-card--case" data-item data-category="case-studies" data-search="case study: a no-reload shopify cart drawer how i build an add-to-cart flow that updates the cart drawer instantly, without reloading the page or re-implementing cart markup in javascript. cart javascript liquid case studies">
+          <div class="post-card__top"><span class="pill pill--light">Case studies</span><span class="post-card__read">2 min read</span></div>
+          <h3 class="post-card__title"><a class="post-card__link" href="../articles/cart-drawer-section-rendering-api.html">Case study: a no-reload Shopify cart drawer</a></h3>
+          <p class="post-card__text">How I build an add-to-cart flow that updates the cart drawer instantly, without reloading the page or re-implementing cart markup in JavaScript.</p>
+          <div class="post-card__foot"><time datetime="2026-10-08">Oct 8, 2026</time><span class="post-card__go">Read <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </article></div></section>
+      </div>
+    </article>
+    <section class="cta-band-section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2 class="cta-band__heading">Have a Shopify project in mind?</h2>
+            <p class="cta-band__text">Share a few details and I'll get back to you with a clear direction.</p>
+          </div>
+          <a href="../contact.html" class="btn btn--light">Let's talk <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- @footer --><footer class="footer">
+    <div class="container">
+      <div class="footer__top-wrapper">
+        <div class="footer__left">
+          <div class="footer__logo">
+            <img src="../assets/svg/ghufran-afzal-logo.svg" alt="Ghufran Afzal" width="150" height="32" loading="lazy">
+          </div>
+          <div class="footer__text">
+            <p>Building clean, modern, and conversion-focused digital experiences that help brands stand out and grow.</p>
+          </div>
+        </div>
+        <div class="footer__right">
+          <nav class="footer__pages-menu" aria-label="Footer">
+            <strong>Pages</strong>
+            <ul class="footer__menu">
+              <li class="footer__menu-item"><a href="../" class="footer__menu-link">Home</a></li>
+              <li class="footer__menu-item"><a href="../about-us.html" class="footer__menu-link">About</a></li>
+              <li class="footer__menu-item"><a href="../#services" class="footer__menu-link">Services</a></li>
+              <li class="footer__menu-item"><a href="../projects.html" class="footer__menu-link">Projects</a></li>
+              <li class="footer__menu-item"><a href="../articles.html" class="footer__menu-link">Articles</a></li>
+              <li class="footer__menu-item"><a href="../contact.html" class="footer__menu-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="footer__social-menu">
+            <strong>Social</strong>
+            <ul class="footer__menu">
+              <li class="footer__menu-item"><a href="https://wa.me/923270160677" class="footer__menu-link" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li class="footer__menu-item"><a href="https://www.linkedin.com/in/ghufran-afzal-a0283a22a/" class="footer__menu-link" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li class="footer__menu-item"><a href="https://github.com/Gufran-Afzal" class="footer__menu-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li class="footer__menu-item"><a href="https://www.upwork.com/freelancers/~011058e8b7dbe98b7b" class="footer__menu-link" target="_blank" rel="noopener noreferrer">Upwork</a></li>
+              <li class="footer__menu-item"><a href="https://www.instagram.com/ghufran__afzal/" class="footer__menu-link" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom-wrapper">
+        <p class="footer__copyright">© 2026 Ghufran Afzal. All rights reserved.</p>
+        <p class="footer__credit">Designed &amp; built by Ghufran Afzal.</p>
+      </div>
+    </div>
+  </footer><!-- @/footer -->
+
+<script src="../js/main.js"></script>
+<script src="../js/article.js"></script>
+</body>
+</html>

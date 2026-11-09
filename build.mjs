@@ -32,7 +32,7 @@ const SITE_URL = (site.siteUrl || '').replace(/\/$/, '');
 const YEAR = new Date().getFullYear();
 
 /* ---------- display order for filter chips (only non-empty ones render) ---------- */
-const PROJECT_CATEGORIES = ['Custom Theme', 'Store Redesign', 'Performance & CRO', 'Integrations', 'Custom Web Development'];
+const PROJECT_CATEGORIES = ['Official Shopify Themes', 'Custom Theme', 'Store Redesign', 'Performance & CRO', 'Integrations', 'Custom Web Development'];
 const ARTICLE_CATEGORIES = ['Case studies', 'Liquid & Themes', 'Performance', 'Apps & Integrations'];
 
 /* ---------- helpers ---------- */
@@ -230,7 +230,9 @@ function media(pr, root, size = 'card') {
   const accent = pr.accent || '#ececee';
   const inner = pr.cover
     ? `<img class="work-media__cover" src="${root}${pr.cover}" alt="${esc(pr.title)} storefront screenshot" loading="${size === 'hero' ? 'eager' : 'lazy'}" decoding="async">`
-    : `<img class="work-media__logo" src="${root}${pr.logo}" alt="" loading="${size === 'hero' ? 'eager' : 'lazy'}" decoding="async">`;
+    : pr.logo
+      ? `<img class="work-media__logo" src="${root}${pr.logo}" alt="" loading="${size === 'hero' ? 'eager' : 'lazy'}" decoding="async">`
+      : `<div class="work-media__placeholder"><span>${esc(pr.mediaLabel || pr.title)}</span><small>${esc(pr.category)}</small></div>`;
   return `<div class="work-media work-media--${size}" style="--accent:${esc(accent)}">${inner}</div>`;
 }
 function projectCard(pr, root) {
@@ -380,13 +382,13 @@ projects.forEach((pr, idx) => {
     .slice(0, 2)
     .map((item) => item.article);
   if (!pr.liveUrl) todo.push(`projects/${pr.slug}: add liveUrl (button is hidden until set)`);
-  if (!pr.cover) todo.push(`projects/${pr.slug}: add a real cover screenshot (currently showing the logo placeholder)`);
+  if (!pr.cover && pr.logo) todo.push(`projects/${pr.slug}: add a real cover screenshot (currently showing the logo placeholder)`);
   if (!pr.results.length) todo.push(`projects/${pr.slug}: add measurable results (section is hidden until set)`);
   const sec = (title, body) => body ? `<section class="prose-block"><h2>${title}</h2>${body}</section>` : '';
   const list = (arr) => `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   out(`projects/${pr.slug}.html`, page({
     file: `projects/${pr.slug}.html`, depth: 1, nav: 'projects',
-    title: `${pr.title} — Shopify ${pr.category} project`, description: pr.summary,
+    title: pr.seoTitle || `${pr.title} — Shopify ${pr.category} project`, description: pr.summary,
     css: ['content'], js: [],
     main: `  <main id="main">
     <article class="detail">
@@ -397,13 +399,13 @@ projects.forEach((pr, idx) => {
           <h1 class="detail-head__heading" data-animate="fade-up">${esc(pr.title)}</h1>
           <p class="detail-head__text" data-animate="fade-up">${esc(pr.summary)}</p>
           <div class="detail-head__actions" data-animate="fade-up">
-            ${pr.liveUrl ? `<a class="btn btn--primary" href="${esc(pr.liveUrl)}" target="_blank" rel="noopener noreferrer">Visit live store ${arrowSvg}</a>` : ''}
+            ${pr.liveUrl ? `<a class="btn btn--primary" href="${esc(pr.liveUrl)}" target="_blank" rel="noopener noreferrer">${esc(pr.linkLabel || 'Visit live store')} ${arrowSvg}</a>` : ''}
             <a class="btn btn--secondary" href="../contact.html">Start a similar project</a>
           </div>
         </header>
         ${media(pr, '../', 'hero')}
         <dl class="detail-meta">
-          <div><dt>Client</dt><dd>${esc(pr.title)}</dd></div>
+          <div><dt>${esc(pr.clientLabel || 'Client')}</dt><dd>${esc(pr.publisher || pr.title)}</dd></div>
           <div><dt>Type</dt><dd>${esc(pr.category)}</dd></div>
           <div><dt>Platform</dt><dd>Shopify</dd></div>
           ${pr.year ? `<div><dt>Year</dt><dd>${esc(pr.year)}</dd></div>` : ''}
@@ -414,9 +416,9 @@ projects.forEach((pr, idx) => {
             <div class="aside-card"><h2>Stack</h2><ul class="chips">${pr.stack.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
           </aside>
           <div class="prose">
-            ${sec('Overview', `<p>${esc(pr.overview)}</p>`)}
+            ${sec('Overview', `<p>${esc(pr.overview)}</p>`)}${pr.contribution ? `\n            ${sec(pr.contributionHeading || 'My contribution', `<p>${esc(pr.contribution)}</p>`)}` : ''}
             ${sec('The challenge', `<p>${esc(pr.challenge)}</p>`)}
-            ${sec('The solution', `<p>${esc(pr.solution)}</p>`)}
+            ${sec('The solution', `<p>${esc(pr.solution)}</p>`)}${pr.highlights?.length ? `\n            ${sec(pr.highlightsHeading || 'Theme highlights', list(pr.highlights))}` : ''}
             ${sec('What I delivered', pr.deliverables.length ? list(pr.deliverables) : '')}
             ${sec('Results', pr.results.length ? list(pr.results) : '')}
           </div>

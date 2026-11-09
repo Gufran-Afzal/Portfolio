@@ -206,6 +206,9 @@
 .work-media__logo { width: auto; max-width: 46%; max-height: 38%; object-fit: contain; transition: transform 0.6s var(--ease); }
 .work-card:hover .work-media__logo { transform: scale(1.05); }
 .work-media__cover { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.work-media__placeholder { display: grid; gap: 8px; justify-items: center; padding: 24px; color: var(--ink); text-align: center; }
+.work-media__placeholder span { font-size: clamp(24px, 4vw, 42px); font-weight: 600; letter-spacing: -0.04em; }
+.work-media__placeholder small { color: #62666f; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 
 .work-card__body { display: flex; flex-direction: column; flex: 1; gap: 10px; padding: 22px 24px 26px; }
 .work-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

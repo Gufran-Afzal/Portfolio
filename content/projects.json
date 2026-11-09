@@ -137,13 +137,13 @@
       "Responsive storefront layouts",
       "Customized Shopify theme"
     ],
-    "results": [ 
-      "Delivered a complete redesign of the entire Shopify storefront", 
-      "Established a consistent visual identity across all website pages", 
-      "Improved page layouts and content hierarchy throughout the store", 
-      "Created a more cohesive product browsing and shopping experience", 
-      "Implemented responsive layouts for desktop and mobile devices", 
-      "Customized the Shopify theme to align with the refreshed storefront design" 
+    "results": [
+      "Delivered a complete redesign of the entire Shopify storefront",
+      "Established a consistent visual identity across all website pages",
+      "Improved page layouts and content hierarchy throughout the store",
+      "Created a more cohesive product browsing and shopping experience",
+      "Implemented responsive layouts for desktop and mobile devices",
+      "Customized the Shopify theme to align with the refreshed storefront design"
     ]
   },
   {
@@ -360,6 +360,307 @@
       "Created a consistent design experience across website pages",
       "Organized service information for straightforward navigation",
       "Implemented responsive layouts for desktop and mobile devices"
+    ]
+  },
+  {
+    "slug": "kidu-shopify-theme",
+    "title": "Kidu Shopify Theme",
+    "category": "Official Shopify Themes",
+    "featured": false,
+    "accent": "#f0e9dc",
+    "liveUrl": "https://themes.shopify.com/themes/kidu/presets/kidu",
+    "linkLabel": "View on Shopify Theme Store",
+    "clientLabel": "Theme publisher",
+    "publisher": "1o1development",
+    "summary": "Shopify theme development contribution for Kidu, a playful kids and toy store theme with product bundles, mega menu navigation, and flexible merchandising.",
+    "services": [
+      "Shopify theme development contribution",
+      "Online Store theme development",
+      "Theme Store project"
+    ],
+    "stack": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS"
+    ],
+    "overview": "Kidu is a Shopify theme created for children’s retailers, toy shops, and colorful product catalogs. Its visual direction is playful, while its storefront tools are designed to help merchants organize products and guide shoppers through a larger catalog. The official Shopify Theme Store listing describes five presets and features such as discounted product bundles, a mega menu, quick buy, product filtering, and a slide-out cart. These tools support a store experience where families can browse categories, compare products, and add items without losing their place.",
+    "challenge": "A children’s store often needs to balance bright visual storytelling with practical catalog navigation. Parents may be shopping across age groups, product types, or gift occasions, so the theme needs to make discovery feel simple while giving merchants room to express a distinct brand.",
+    "solution": "Kidu combines customizable storefront sections with tools for product discovery and conversion. Bundles can present complementary products together, while filtering, quick view, and quick buy help shoppers move through the catalog. The five available presets give merchants different starting points for adapting the storefront to their product range and brand style.",
+    "deliverables": [
+      "Contribution to the development of the Kidu Shopify theme",
+      "Collaboration on a Shopify Theme Store product"
+    ],
+    "results": [
+      "Kidu is available to merchants through the official Shopify Theme Store."
+    ],
+    "seoTitle": "Kidu Shopify Theme Development Contribution | Portfolio",
+    "contribution": "I contributed to the development of Kidu as part of the theme project. This entry highlights the theme’s public positioning and capabilities; the feature list describes the published theme as a whole.",
+    "highlights": [
+      "Designed for children’s products, toys, and playful retail brands",
+      "Five ready-made storefront presets",
+      "Product bundles, quick view, and quick buy",
+      "Mega menu, enhanced search, and product filters",
+      "Slide-out and sticky cart options",
+      "Preset names include Kidu, Dresser, Stroll, Gentle, and Claw."
+    ]
+  },
+  {
+    "slug": "lumin-shopify-theme",
+    "title": "Lumin Shopify Theme",
+    "category": "Official Shopify Themes",
+    "featured": false,
+    "accent": "#e8e8f0",
+    "liveUrl": "https://themes.shopify.com/themes/lumin/presets/lumin",
+    "linkLabel": "View on Shopify Theme Store",
+    "clientLabel": "Theme publisher",
+    "publisher": "1o1development",
+    "summary": "Shopify theme development contribution for Lumin, a clean theme for creators with image-led storytelling, flexible content sections, and product discovery tools.",
+    "services": [
+      "Shopify theme development contribution",
+      "Online Store theme development",
+      "Theme Store project"
+    ],
+    "stack": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS"
+    ],
+    "overview": "Lumin is a Shopify theme for creators, artists, and brands that rely on visual storytelling. The theme pairs a minimal presentation with content sections that help merchants organize editorial and product information throughout the storefront. Its official listing includes five presets and features such as lookbooks, image galleries, image hotspots, color swatches, collection navigation, and product filtering. Cart tools include quick buy, a slide-out cart, and gift wrapping, giving merchants options for supporting different types of creative businesses.",
+    "challenge": "Creator storefronts need to make imagery and original work the focus without hiding product details or the path to purchase. Merchants also need flexible layouts so portfolios, collections, and product stories can work together in one storefront.",
+    "solution": "Lumin provides configurable sections and visual merchandising tools for building image-led pages. Lookbooks, galleries, and hotspots can add context to a collection, while swatches, enhanced search, and filters help customers narrow down products. The theme’s presets provide starting layouts that merchants can tailor to their own visual identity.",
+    "deliverables": [
+      "Contribution to the development of the Lumin Shopify theme",
+      "Collaboration on a Shopify Theme Store product"
+    ],
+    "results": [
+      "Lumin is available to merchants through the official Shopify Theme Store."
+    ],
+    "seoTitle": "Lumin Shopify Theme Development Contribution | Portfolio",
+    "contribution": "I contributed to the development of Lumin as part of the theme project. This entry describes the theme’s public positioning and capabilities; the feature list reflects the published theme as a whole.",
+    "highlights": [
+      "Designed for creators, artists, and visual brands",
+      "Five ready-made storefront presets",
+      "Lookbooks, image galleries, and image hotspots",
+      "Color swatches, enhanced search, and collection filters",
+      "Quick buy, gift wrapping, and slide-out cart",
+      "Preset names include Lumin, Vital, Strap, Innovations, and Meltis."
+    ]
+  },
+  {
+    "slug": "nexa-shopify-theme",
+    "title": "Nexa Shopify Theme",
+    "category": "Official Shopify Themes",
+    "featured": false,
+    "accent": "#e2eaf4",
+    "liveUrl": "https://themes.shopify.com/themes/nexa/presets/nexa",
+    "linkLabel": "View on Shopify Theme Store",
+    "clientLabel": "Theme publisher",
+    "publisher": "1o1development",
+    "summary": "Shopify theme development contribution for Nexa, an activewear and gymwear theme with Online Store 2.0 layouts, product filters, and performance-focused browsing.",
+    "services": [
+      "Shopify theme development contribution",
+      "Online Store theme development",
+      "Theme Store project"
+    ],
+    "stack": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS"
+    ],
+    "overview": "Nexa is a Shopify theme aimed at gymwear, activewear, and fitness apparel brands. The official listing positions it as a fast storefront with Online Store 2.0 sections and flexible landing, product, and collection templates. Merchandising and discovery features include color swatches, size charts, enhanced search, product filtering, quick view, and recently viewed products. These tools help merchants present apparel ranges and give shoppers ways to browse by product attributes.",
+    "challenge": "Activewear catalogs can include multiple fits, colors, and sizes. A useful storefront has to present those choices clearly, make collections easy to browse, and keep product pages straightforward on mobile as well as desktop.",
+    "solution": "Nexa combines reusable Online Store 2.0 sections with apparel-oriented merchandising. Product and collection templates give merchants page-building flexibility, while swatches, size charts, and filters help customers explore available options. Quick buy and a slide-out cart support a shorter path from product discovery to checkout.",
+    "deliverables": [
+      "Contribution to the development of the Nexa Shopify theme",
+      "Collaboration on a Shopify Theme Store product"
+    ],
+    "results": [
+      "Nexa is available to merchants through the official Shopify Theme Store."
+    ],
+    "seoTitle": "Nexa Shopify Theme Development Contribution | Portfolio",
+    "contribution": "I contributed to the development of Nexa as part of the theme project. This entry describes the theme’s public positioning and capabilities; the feature list reflects the published theme as a whole.",
+    "highlights": [
+      "Designed for gymwear, activewear, and fitness apparel",
+      "Online Store 2.0 sections and flexible page templates",
+      "Color swatches, size charts, and product filters",
+      "Quick view, quick buy, and recently viewed products",
+      "Enhanced search and mega menu navigation",
+      "Preset names include Nexa, Smile, Artisan, and Garment."
+    ]
+  },
+  {
+    "slug": "urban-shopify-theme",
+    "title": "Urban Shopify Theme",
+    "category": "Official Shopify Themes",
+    "featured": false,
+    "accent": "#e7e5e1",
+    "liveUrl": "https://themes.shopify.com/themes/urban/presets/urban",
+    "linkLabel": "View on Shopify Theme Store",
+    "clientLabel": "Theme publisher",
+    "publisher": "1o1development",
+    "summary": "Shopify theme development contribution for Urban, a furniture and home store theme with customizable layouts, product filtering, and visual merchandising.",
+    "services": [
+      "Shopify theme development contribution",
+      "Online Store theme development",
+      "Theme Store project"
+    ],
+    "stack": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS"
+    ],
+    "overview": "Urban is a Shopify theme built for furniture retailers and modern home brands. Its public listing emphasizes a clean, contemporary presentation and customizable layouts that merchants can adapt to their visual identity. The theme includes five presets and storefront features such as high-resolution image galleries, lookbooks, product filtering, enhanced search, quick view, and a slide-out cart. These capabilities are useful for stores that need product imagery and category navigation to work together across a broad home and furniture catalog.",
+    "challenge": "Furniture and home products are often evaluated visually and by their specifications. The storefront needs to create room for large product imagery while helping customers navigate collections, compare options, and find relevant items.",
+    "solution": "Urban brings together configurable page layouts, visual merchandising, and product discovery tools. Lookbooks and high-resolution galleries support product presentation, while enhanced search, filtering, and a mega menu help customers move through the catalog. Merchants can begin with one of the included presets and customize the layout to suit their brand.",
+    "deliverables": [
+      "Contribution to the development of the Urban Shopify theme",
+      "Collaboration on a Shopify Theme Store product"
+    ],
+    "results": [
+      "Urban is available to merchants through the official Shopify Theme Store."
+    ],
+    "seoTitle": "Urban Shopify Theme Development Contribution | Portfolio",
+    "contribution": "I contributed to the development of Urban as part of the theme project. This entry describes the theme’s public positioning and capabilities; the feature list reflects the published theme as a whole.",
+    "highlights": [
+      "Designed for furniture, home, and interior brands",
+      "Five ready-made storefront presets",
+      "Customizable layouts and high-resolution image galleries",
+      "Lookbooks, enhanced search, and product filters",
+      "Quick view and slide-out cart",
+      "Preset names include Urban, Waverly, Attire, Mechline, and Floralis."
+    ]
+  },
+  {
+    "slug": "sweet-shopify-theme",
+    "title": "Sweet Shopify Theme",
+    "category": "Official Shopify Themes",
+    "featured": false,
+    "accent": "#f4e4e6",
+    "liveUrl": "https://themes.shopify.com/themes/sweet/presets/sweet",
+    "linkLabel": "View on Shopify Theme Store",
+    "clientLabel": "Theme publisher",
+    "publisher": "Omelatte FZ-LLC",
+    "summary": "Shopify theme development contribution for Sweet, a bakery and dessert store theme with product storytelling, merchandising tools, and five storefront presets.",
+    "services": [
+      "Shopify theme development contribution",
+      "Online Store theme development",
+      "Theme Store project"
+    ],
+    "stack": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS"
+    ],
+    "overview": "Sweet is a Shopify theme for bakeries, sweet shops, chocolate brands, and dessert businesses. Its visual merchandising options are suited to presenting products where appearance, ingredients, and gifting can matter to the buying decision. The official listing includes five presets, product tabs, nutritional or ingredient information, product galleries, and promotional tools. Quick buy, quick view, product recommendations, and recently viewed products support product discovery, while pickup and cart options serve different fulfillment needs.",
+    "challenge": "Food and dessert merchants need to present products in an appetizing way while sharing useful details and handling seasonal offers. Customers should be able to explore the range, understand product choices, and reach checkout without friction.",
+    "solution": "Sweet combines visual merchandising with store features for promotions and product discovery. Galleries, product tabs, and ingredient information give merchants ways to provide context, while promo tiles, popups, and banners support campaigns. Quick view, recommendations, and recently viewed products help shoppers continue browsing across the catalog.",
+    "deliverables": [
+      "Contribution to the development of the Sweet Shopify theme",
+      "Collaboration on a Shopify Theme Store product"
+    ],
+    "results": [
+      "Sweet is available to merchants through the official Shopify Theme Store."
+    ],
+    "seoTitle": "Sweet Shopify Theme Development Contribution | Portfolio",
+    "contribution": "I contributed to the development of Sweet as part of the theme project. This entry describes the theme’s public positioning and capabilities; the feature list reflects the published theme as a whole.",
+    "highlights": [
+      "Designed for bakeries, sweets, chocolate, and dessert shops",
+      "Five ready-made storefront presets",
+      "Product tabs and ingredient or nutritional information",
+      "Product galleries, promo tiles, and promotional popups",
+      "Quick buy, recommendations, and recently viewed products",
+      "Preset names include Sweet, Capture, Shield, Axis, and Journey."
+    ]
+  },
+  {
+    "slug": "grove-shopify-theme",
+    "title": "Grove Shopify Theme",
+    "category": "Official Shopify Themes",
+    "featured": false,
+    "accent": "#e7e8df",
+    "liveUrl": "https://themes.shopify.com/themes/grove/presets/grove",
+    "linkLabel": "View on Shopify Theme Store",
+    "clientLabel": "Theme publisher",
+    "publisher": "Omelatte FZ-LLC",
+    "summary": "Shopify theme development contribution for Grove, a minimal jewelry theme with product galleries, collection navigation, and merchandising features.",
+    "services": [
+      "Shopify theme development contribution",
+      "Online Store theme development",
+      "Theme Store project"
+    ],
+    "stack": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS"
+    ],
+    "overview": "Grove is a Shopify theme for jewelry and accessories brands looking for a minimal, elegant storefront. Its product presentation tools include high-resolution galleries, image hotspots, image rollover, and zoom, giving merchants several ways to show product details. The theme also includes five presets, collection navigation, enhanced search, and product filters. These features are designed to help shoppers browse jewelry collections and inspect products while keeping the storefront’s visual style restrained.",
+    "challenge": "Jewelry is detail-driven and highly visual. A storefront needs to show materials and product details clearly, while making it easy to move between collections and explore related pieces.",
+    "solution": "Grove focuses on a clean presentation supported by close-up product imagery and collection discovery. Image zoom, hotspots, and galleries give merchants tools for showcasing product details. Collection navigation, search, filtering, and a mega menu help organize the catalog as it grows.",
+    "deliverables": [
+      "Contribution to the development of the Grove Shopify theme",
+      "Collaboration on a Shopify Theme Store product"
+    ],
+    "results": [
+      "Grove is available to merchants through the official Shopify Theme Store."
+    ],
+    "seoTitle": "Grove Shopify Theme Development Contribution | Portfolio",
+    "contribution": "I contributed to the development of Grove as part of the theme project. This entry describes the theme’s public positioning and capabilities; the feature list reflects the published theme as a whole.",
+    "highlights": [
+      "Designed for jewelry and accessories stores",
+      "Five ready-made storefront presets",
+      "High-resolution image galleries, zoom, and hotspots",
+      "Collection navigation, enhanced search, and product filters",
+      "Quick buy and slide-out cart",
+      "Preset names include Grove, Sticky, Aircon, Chair, and Nuts."
+    ]
+  },
+  {
+    "slug": "zero-shopify-theme",
+    "title": "Zero Shopify Theme",
+    "category": "Official Shopify Themes",
+    "featured": false,
+    "accent": "#e6e5eb",
+    "liveUrl": "https://themes.shopify.com/themes/zero/presets/zero",
+    "linkLabel": "View on Shopify Theme Store",
+    "clientLabel": "Theme publisher",
+    "publisher": "Omelatte FZ-LLC",
+    "summary": "Shopify theme development contribution for Zero, a footwear theme with size selection, multilingual storefront support, and product discovery tools.",
+    "services": [
+      "Shopify theme development contribution",
+      "Online Store theme development",
+      "Theme Store project"
+    ],
+    "stack": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS"
+    ],
+    "overview": "Zero is a Shopify theme designed for shoe brands and footwear retailers. Product options such as size need to be clear, and shoppers benefit from being able to browse styles, compare variants, and return to recent products. The official listing highlights size selection, a smart cart, quick view, mega menu navigation, advanced filters, and multilingual storefront support in English, French, Italian, German, and Spanish. Five presets provide different starting points for tailoring the theme to a merchant’s catalog and brand.",
+    "challenge": "Footwear shopping depends on clear variant selection and fast product comparison. Stores also need navigation that can handle multiple styles and collections, plus a consistent shopping experience for customers in different markets.",
+    "solution": "Zero combines footwear-oriented product selection with catalog browsing and localization tools. Size selection and product options make variants easier to work with, while quick view, recently viewed products, and advanced filters support discovery. The listed language support helps merchants configure storefront experiences for several European markets.",
+    "deliverables": [
+      "Contribution to the development of the Zero Shopify theme",
+      "Collaboration on a Shopify Theme Store product"
+    ],
+    "results": [
+      "Zero is available to merchants through the official Shopify Theme Store."
+    ],
+    "seoTitle": "Zero Shopify Theme Development Contribution | Portfolio",
+    "contribution": "I contributed to the development of Zero as part of the theme project. This entry describes the theme’s public positioning and capabilities; the feature list reflects the published theme as a whole.",
+    "highlights": [
+      "Designed for footwear and shoe retailers",
+      "Five ready-made storefront presets",
+      "Size selection, product options, and quick view",
+      "Smart cart, mega menu, and advanced product filters",
+      "Listed language support for English, French, Italian, German, and Spanish",
+      "Preset names include Zero, Wag, Printing, Tattoo, and Property."
     ]
   }
 ]
