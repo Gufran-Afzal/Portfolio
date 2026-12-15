@@ -18,6 +18,7 @@ npx serve .             # or: python3 -m http.server  → preview locally
 | ------------------------------ | ---------------------------------- |
 | Nav links, header, footer      | `partials/header.html`, `partials/footer.html` (then build) |
 | Add / edit a project           | `content/projects.json`            |
+| Add / edit a directly distributed theme | `content/themes.json`       |
 | Add / edit an article          | `content/articles/<slug>.md`       |
 | Social links, site URL         | `content/site.json`                |
 | Page titles / meta descriptions| `build.mjs` (hand pages) or the content file (generated pages) |
@@ -46,6 +47,14 @@ Markdown body. Use ## for sections, ``` for code blocks, - for lists.
 Categories shown as filters: `Case studies`, `Liquid & Themes`, `Performance`,
 `Apps & Integrations`. To add a new one, append it to `ARTICLE_CATEGORIES` in `build.mjs`.
 Set `draft: true` in the front matter to hide a post.
+
+### Add a theme product
+Add a record to `content/themes.json` with a unique `slug`, product copy,
+presets, features, documentation URL, launch terms and FAQs. The build creates
+the product page under `themes/`, includes it on the Themes page and adds both
+pages to the sitemap. Keep direct-to-merchant products separate from
+`content/projects.json`, which contains portfolio projects and Shopify Theme
+Store contributions.
 
 ## Before you go live
 `node build.mjs` prints a release checklist (missing live URLs, covers, socials, siteUrl).
