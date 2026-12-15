@@ -10,6 +10,7 @@
       are made once in /partials.
    2. Generates from /content:
         projects.html + projects/<slug>.html     (content/projects.json)
+        themes.html + themes/<slug>.html         (content/themes.json)
         articles.html + articles/<slug>.html     (content/articles/*.md)
         the "Selected work" section on index.html
         404.html, and sitemap.xml when siteUrl is set (no robots.txt: see SEO_GUIDE.md)
@@ -196,6 +197,7 @@ function frontMatter(raw, filename = 'unknown article') {
 
 /* ---------- load content ---------- */
 const projects = JSON.parse(read('content/projects.json'));
+const themes = JSON.parse(read('content/themes.json'));
 const articles = fs.readdirSync(p('content/articles')).filter((f) => f.endsWith('.md')).map((f) => {
   const { meta, body } = frontMatter(read(`content/articles/${f}`), f);
   const { html, toc } = markdown(body);
@@ -243,6 +245,18 @@ function projectCard(pr, root) {
             <h3 class="work-card__title"><a class="work-card__link" href="${root}projects/${pr.slug}.html">${esc(pr.title)}<span class="visually-hidden"> — view project</span></a></h3>
             <p class="work-card__text">${esc(pr.summary)}</p>
             <ul class="work-card__tags">${pr.services.slice(0, 3).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+          </div>
+          <span class="work-card__arrow" aria-hidden="true">${arrowSvg}</span>
+        </article>`;
+}
+function themeCard(theme, root) {
+  return `<article class="work-card">
+          ${media(theme, root)}
+          <div class="work-card__body">
+            <div class="work-card__meta"><span class="pill">${esc(theme.category)}</span><span class="work-card__year">${esc(theme.status)}</span></div>
+            <h3 class="work-card__title"><a class="work-card__link" href="${root}themes/${theme.slug}.html">${esc(theme.title)}<span class="visually-hidden"> — view theme</span></a></h3>
+            <p class="work-card__text">${esc(theme.summary)}</p>
+            <ul class="work-card__tags"><li>Direct distribution</li><li>Theme documentation</li></ul>
           </div>
           <span class="work-card__arrow" aria-hidden="true">${arrowSvg}</span>
         </article>`;
@@ -360,6 +374,118 @@ out('projects.html', page({
     ${ctaBand('./')}
   </main>`,
 }));
+
+/* ---- creator-distributed Shopify themes ---- */
+out('themes.html', page({
+  file: 'themes.html', depth: 0, nav: 'themes',
+  title: 'Independent Shopify Themes by Ghufran Afzal',
+  description: 'Explore Shopify themes designed and distributed directly by Ghufran Afzal, including Lumivane for beauty, skincare, fragrance and wellness brands.',
+  css: ['content'],
+  main: `  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner" data-animate-group data-animate-threshold="0.3">
+          <span class="pill pill--badge" data-animate="fade-up">Themes</span>
+          <h1 class="page-hero__heading h2" data-animate="fade-up">Shopify themes by Ghufran Afzal</h1>
+          <p class="page-hero__text" data-animate="fade-up">Independent theme products, documented and distributed directly by their creator. Explore each theme's features, setup guide and availability.</p>
+        </div>
+      </div>
+    </section>
+    <section class="listing"><div class="container"><div class="work-grid work-grid--featured">${themes.map((theme) => themeCard(theme, './')).join('\n          ')}</div></div></section>
+    ${ctaBand('./')}
+  </main>`
+}));
+
+themes.forEach((theme) => {
+  if (!theme.cover) todo.push(`themes/${theme.slug}: add a real theme screenshot for the product and listing pages`);
+  theme.presets.forEach((preset) => {
+    if (!preset.demoUrl) todo.push(`themes/${theme.slug}: add the ${preset.name} preset demoUrl to enable its preview link`);
+  });
+  const presets = theme.presets.map((preset) => `<li><strong>${esc(preset.name)}</strong> — ${esc(preset.style)}; ${esc(preset.audience)}.</li>`).join('');
+  const features = theme.features.map((feature) => `<li>${esc(feature)}</li>`).join('');
+  const faq = theme.faq.map((item) => `<h3>${esc(item.question)}</h3><p>${esc(item.answer)}</p>`).join('\n');
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: theme.title,
+    applicationCategory: 'BusinessApplication', applicationSubCategory: 'Shopify theme', operatingSystem: 'Shopify',
+    description: theme.description, author: { '@type': 'Person', name: site.name },
+    ...(SITE_URL ? { url: `${SITE_URL}/themes/${theme.slug}.html` } : {})
+  };
+  out(`themes/${theme.slug}.html`, page({
+    file: `themes/${theme.slug}.html`, depth: 1, nav: 'themes',
+    title: theme.seoTitle || `${theme.title} — Shopify theme`, description: theme.description,
+    css: ['content', 'contact'], js: ['theme-application'],
+    seoExtra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+    main: `  <main id="main">
+    <article class="detail">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../themes.html">Themes</a><span aria-hidden="true">/</span><span aria-current="page">${esc(theme.title)}</span></nav>
+        <header class="detail-head" data-animate-group data-animate-threshold="0.2">
+          <span class="pill pill--badge" data-animate="fade-up">${esc(theme.category)} · ${esc(theme.status)}</span>
+          <h1 class="detail-head__heading" data-animate="fade-up">${esc(theme.title)} — Shopify theme for beauty and wellness brands</h1>
+          <p class="detail-head__text" data-animate="fade-up">${esc(theme.description)}</p>
+          <div class="detail-head__actions" data-animate="fade-up"><a class="btn btn--primary" href="#founding-stores">Apply for a founding store ${arrowSvg}</a><a class="btn btn--secondary" href="${esc(theme.docsUrl)}" target="_blank" rel="noopener noreferrer">Read the documentation</a></div>
+        </header>
+        ${media(theme, '../', 'hero')}
+        <dl class="detail-meta">
+          <div><dt>Product</dt><dd>${esc(theme.title)} Shopify theme</dd></div>
+          <div><dt>Designed for</dt><dd>Beauty, skincare, fragrance and wellness</dd></div>
+          <div><dt>Visual presets</dt><dd>${theme.presets.length} storefront directions</dd></div>
+          <div><dt>Distribution</dt><dd>Direct from the creator</dd></div>
+        </dl>
+        <section class="related theme-demo-previews" aria-labelledby="preset-previews-heading">
+          <h2 class="related__heading" id="preset-previews-heading">Preview the three storefronts</h2>
+          <p>Open a live demo to explore each preset's storefront experience.</p>
+          <div class="post-grid">${theme.presets.map((preset) => `<article class="post-card"><div class="post-card__top"><span class="pill">${esc(preset.name)} preset</span><span class="post-card__read">Password protected demo</span></div><h3 class="post-card__title">${esc(preset.name)} storefront</h3><p class="post-card__text">${esc(preset.style)}. Designed for ${esc(preset.audience.toLowerCase())}.</p><div class="post-card__foot"><span class="post-card__read"><strong>Demo store password:</strong> ${preset.demoPassword ? esc(preset.demoPassword) : 'Coming soon'}</span>${preset.demoUrl ? `<a class="post-card__go" href="${esc(preset.demoUrl)}" target="_blank" rel="noopener noreferrer">Open demo ${arrowSvg}</a>` : '<span class="post-card__read">Demo link coming soon</span>'}</div></article>`).join('')}</div>
+        </section>
+        <div class="detail-layout">
+          <aside class="detail-aside">
+            <div class="aside-card"><h2>Presets</h2><ul>${theme.presets.map((preset) => `<li>${esc(preset.name)}</li>`).join('')}</ul></div>
+            <div class="aside-card"><h2>Theme guide</h2><p>Installation, setup and feature documentation.</p><a href="${esc(theme.docsUrl)}" target="_blank" rel="noopener noreferrer">Open Lumivane docs</a></div>
+          </aside>
+          <div class="prose">
+            <section class="prose-block"><h2>About ${esc(theme.title)}</h2><p>${esc(theme.summary)} The theme is developed and distributed independently through this portfolio; it is not a Shopify Theme Store listing.</p><p>Its section-based storefront tools are intended to help merchants introduce products, explain ingredients and routines, and guide shoppers from discovery to cart. The theme guide includes practical setup instructions to help you configure your store.</p></section>
+            <section class="prose-block"><h2>Three presets for different brand directions</h2><p>Choose a visual starting point that fits the products and audience you serve:</p><ul>${presets}</ul><p>Each preset is a starting point for your store's own products, imagery and content.</p></section>
+            <section class="prose-block"><h2>Storefront and shopping features</h2><ul>${features}</ul></section>
+            <section class="prose-block"><h2>Documentation and setup</h2><p>The <a href="${esc(theme.docsUrl)}" target="_blank" rel="noopener noreferrer">Lumivane documentation</a> covers theme installation, the quick start, recommended image sizes, product and collection setup, swatches, sections, product pages, cart, search, blog, translation, accessibility, speed and troubleshooting.</p><p>Read the documentation before applying to see the setup process and available theme settings.</p></section>
+            <section class="prose-block"><h2>Founding store release</h2><p>I am reviewing applications for ${theme.launch.places} founding stores. Selected merchants receive a complimentary single-store theme license and installation assistance. ${esc(theme.launch.feedback)}</p><p>${esc(theme.launch.terms)}</p><p>No purchase, positive review, testimonial, social post or permission to feature your store is required. Never share your Shopify password or grant account access to apply.</p></section>
+            <section class="prose-block"><h2>Frequently asked questions</h2>${faq}</section>
+          </div>
+        </div>
+      </div>
+    </article>
+    <section class="contact-section" id="founding-stores">
+      <div class="container">
+        <header class="contact-section_header"><span class="contact-section_badge">Founding store application</span><h2 class="contact-section_heading h2">Tell me about your store</h2><p class="contact-section_description">Applications are reviewed personally. If selected, you'll receive the license, version, update and support terms for review before confirming your place.</p></header>
+        <div class="contact-layout">
+          <div class="contact-form-panel">
+            <div class="contact-form-error" id="themeApplicationError" role="alert" aria-live="assertive" tabindex="-1" hidden><p id="themeApplicationErrorText">Your application could not be sent. Please try again.</p></div>
+            <div class="contact-form-success" id="themeApplicationSuccess" role="status" tabindex="-1" hidden><h3 class="contact-form-success_title">Application received</h3><p class="contact-form-success_body">Thanks for your interest in Lumivane. I’ll review your application and follow up by email if there’s a fit.</p></div>
+            <form class="contact-form" id="themeApplication" action="https://formspree.io/f/mwpqjbqo" method="POST" aria-label="Lumivane founding store application">
+              <input type="hidden" name="_subject" value="Lumivane founding store application">
+              <label class="contact-form_honeypot">Leave this field empty<input type="text" name="_website" tabindex="-1" autocomplete="off"></label>
+              <div class="contact-form_group"><label class="contact-form_label" for="theme-name">Name</label><input class="contact-form_input" id="theme-name" name="name" autocomplete="name" required></div>
+              <div class="contact-form_group"><label class="contact-form_label" for="theme-email">Email</label><input class="contact-form_input" id="theme-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="contact-form_group"><label class="contact-form_label" for="theme-store">Store URL <span>(optional)</span></label><input class="contact-form_input" id="theme-store" name="store_url" type="url" placeholder="https://yourstore.com"></div>
+              <div class="contact-form_group"><label class="contact-form_label" for="theme-stage">Store stage</label><div class="contact-form_select-wrapper"><select class="contact-form_select" id="theme-stage" name="store_stage" required><option value="" selected disabled>Select...</option><option>Live and selling</option><option>Preparing to launch</option><option>Exploring a new store</option></select></div></div>
+              <div class="contact-form_group"><label class="contact-form_label" for="theme-brand">Tell me about your brand and products</label><textarea class="contact-form_textarea" id="theme-brand" name="brand_and_products" rows="5" minlength="20" required placeholder="Share a few details about what you sell and the store you are building."></textarea></div>
+              <div class="contact-form_group"><label><input type="checkbox" name="application_acknowledged" value="yes" required> I understand this is an application and the complete license and support terms will be shared before confirmation.</label></div>
+              <button class="contact-form-btn" type="submit"><span class="contact-form-btn_label">Send application</span><span class="contact-form-btn_loading" aria-hidden="true" hidden>Sending&#8230;</span></button>
+            </form>
+          </div>
+          <aside class="contact-info-card">
+            <div class="contact-info-card_top"><div class="contact-info-card_availability"><h2 class="contact-info-card_availability-title">A clear, creator-led process</h2><p class="contact-info-card_availability-sub">Direct distribution · No Theme Store listing</p></div></div>
+            <ul class="contact-info-card_details">
+              <li class="contact-info-card_detail"><div><span class="contact-info-card_detail-label">Offer</span><span class="contact-info-card_detail-value">Complimentary single-store license for selected founding merchants</span></div></li>
+              <li class="contact-info-card_detail"><div><span class="contact-info-card_detail-label">Setup</span><span class="contact-info-card_detail-value">Theme documentation and installation assistance</span></div></li>
+              <li class="contact-info-card_detail"><div><span class="contact-info-card_detail-label">Feedback</span><span class="contact-info-card_detail-value">Optional and honest; no testimonial or public review required</span></div></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>`
+  }));
+});
 
 /* ---- project detail pages ---- */
 projects.forEach((pr, idx) => {
@@ -536,5 +662,5 @@ if (SITE_URL) {
 }
 if (!(site.socials || []).some((s) => s.url)) todo.push('content/site.json: add social URLs (the footer Social column is hidden until at least one is set)');
 
-console.log(`Built ${written.length} files (${projects.length} projects, ${articles.length} articles).`);
+console.log(`Built ${written.length} files (${projects.length} projects, ${articles.length} articles, ${themes.length} themes).`);
 if (todo.length) { console.log('\nRelease checklist:'); todo.forEach((t) => console.log('  - ' + t)); }

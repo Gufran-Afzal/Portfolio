@@ -358,6 +358,8 @@
 /* ---------- related / prev-next ---------- */
 .related { margin-top: 72px; }
 .related__heading { margin-bottom: 20px; font-family: var(--heading-display-font); font-size: 28px; }
+.theme-demo-previews { margin: 48px 0; }
+.theme-demo-previews > p { margin: 0 0 20px; color: var(--section-text-alternate-color); line-height: 1.65; }
 .detail-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
 .detail-nav__item { display: flex; flex-direction: column; gap: 4px; padding: 22px 24px; border: 1px solid var(--card-border); border-radius: var(--radius-md); background: #fff; transition: border-color 0.2s ease, transform 0.3s var(--ease); }
 .detail-nav__item:hover { border-color: #000; transform: translateY(-2px); }

@@ -1,0 +1,75 @@
+[
+  {
+    "slug": "lumivane",
+    "title": "Lumivane",
+    "category": "Shopify Theme",
+    "status": "Founding store applications",
+    "summary": "A Shopify theme for beauty, skincare, fragrance and wellness brands, with three distinct presets and detailed setup documentation.",
+    "seoTitle": "Lumivane Shopify Theme for Beauty & Wellness",
+    "description": "Lumivane is a Shopify theme designed for beauty and wellness brands that need clear product storytelling, flexible storefront sections, and practical shopping features. It is distributed directly by its creator.",
+    "accent": "#e8e9ec",
+    "mediaLabel": "Lumivane",
+    "cover": "assets/img/themes/lumivane.webp",
+    "docsUrl": "https://gufran-afzal.github.io/Lumivane-Docs/",
+    "presets": [
+      {
+        "name": "Lumivane",
+        "audience": "Everyday skincare and modern beauty",
+        "style": "Warm, soft and welcoming",
+        "demoUrl": "https://lumivane-pvgl3ri4.myshopify.com/",
+        "demoPassword": "lumivane"
+      },
+      {
+        "name": "Nightbloom",
+        "audience": "Luxury beauty and fragrance",
+        "style": "Dark, refined, with gold accents",
+        "demoUrl": "https://lumivane-nightbloom.myshopify.com/",
+        "demoPassword": "lumivane"
+      },
+      {
+        "name": "Fernmist",
+        "audience": "Wellness and botanical care",
+        "style": "Sage greens and soft shapes",
+        "demoUrl": "https://lumivane-fernmist.myshopify.com/",
+        "demoPassword": "lumivane"
+      }
+    ],
+    "features": [
+      "Homepage sections for hero slides, product tabs, ingredient stories, routine steps, shade finding, before-and-after comparisons, reviews and blog content.",
+      "Color swatches on product cards and product pages to help shoppers browse product variants.",
+      "Quick buy, a sliding cart drawer, collection filtering, sorting and pagination.",
+      "Instant search suggestions as shoppers type.",
+      "Motion effects can be disabled and respect the visitor's reduced-motion preference.",
+      "Theme settings for colors, typography and visual style, with documentation for setup and customization."
+    ],
+    "launch": {
+      "places": 15,
+      "license": "Selected founding merchants receive a complimentary license for one Shopify store.",
+      "setup": "Installation assistance is included for selected founding stores.",
+      "feedback": "Honest feedback is invited but optional. A positive review, testimonial, social post, or permission to feature a store is never required.",
+      "terms": "The license, included version, update policy, and support scope are provided for review before a place is confirmed."
+    },
+    "faq": [
+      {
+        "question": "Is Lumivane listed in the Shopify Theme Store?",
+        "answer": "No. Lumivane is an independent theme distributed directly by its creator through this portfolio."
+      },
+      {
+        "question": "How do I apply?",
+        "answer": "Use the application form on this page and describe your store and brand. Applications are reviewed personally, and selected applicants receive the full offer terms before confirming."
+      },
+      {
+        "question": "Do I need to share my Shopify password?",
+        "answer": "No. Never send your password. Applying does not require account access or collaborator permissions."
+      },
+      {
+        "question": "Is a testimonial or positive review required?",
+        "answer": "No. Feedback is optional and should be honest. Public reviews, testimonials, social posts, and permission to feature your store are also optional."
+      },
+      {
+        "question": "Where can I read the setup guide?",
+        "answer": "The Lumivane documentation covers installation, quick start, products, swatches, sections, collections, product pages, cart, search, accessibility, translation, and troubleshooting."
+      }
+    ]
+  }
+]
