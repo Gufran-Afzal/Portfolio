@@ -1,5 +1,6 @@
 ---
 title: Metafields vs metaobjects: which one should you use?
+seoDescription: Understand when to use Shopify metafields or metaobjects, with practical examples to keep custom store data structured and manageable for growing catalogs.
 date: 2026-08-14
 category: Liquid & Themes
 tags: Metafields, Metaobjects, Data modelling

@@ -1,5 +1,6 @@
 ---
 title: Building a reliable Shopify supplier feed integration
+seoDescription: How I built a Shopify supplier feed integration with separate product and inventory workers, safeguards, and scheduled services for reliable catalog sync.
 date: 2026-11-03
 category: Case studies
 project: sr-beauty

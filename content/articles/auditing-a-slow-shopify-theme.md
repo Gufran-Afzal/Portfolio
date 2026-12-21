@@ -1,5 +1,6 @@
 ---
 title: Case study: auditing a slow Shopify theme, step by step
+seoDescription: Follow a practical Shopify performance audit, prioritize the biggest issues, and measure each storefront change before moving on to the next fix.
 date: 2026-09-24
 category: Case studies
 tags: Performance, Audit, Theme

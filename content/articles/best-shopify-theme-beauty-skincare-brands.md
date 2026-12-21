@@ -1,5 +1,7 @@
 ---
 title: Best Shopify Theme for Beauty and Skincare Brands: What Should You Look For?
+seoTitle: Best Shopify Theme for Beauty & Skincare | Lumivane
+seoDescription: Learn which Shopify theme features matter for beauty and skincare stores, from product storytelling and shade discovery to mobile usability and accessibility.
 date: 2026-12-15
 category: Liquid & Themes
 tags: Shopify theme for beauty, skincare Shopify theme, beauty ecommerce, Shopify theme features, Lumivane

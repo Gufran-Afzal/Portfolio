@@ -45,6 +45,17 @@ const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US'
 const rootFor = (depth) => (depth === 0 ? './' : '../'.repeat(depth));
 const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const todo = [];
+const seenTitles = new Map();
+const seenDescriptions = new Map();
+const checkAsset = (label, relPath) => {
+  if (relPath && !fs.existsSync(p(relPath))) todo.push(`${label}: missing file "${relPath}"`);
+};
+const checkUnique = (map, value, label) => {
+  if (!value) return;
+  const list = map.get(value) || [];
+  list.push(label);
+  map.set(value, list);
+};
 
 /* ---------- partials ---------- */
 function socialsHtml() {
@@ -69,6 +80,14 @@ function seo({ title, description, depth, file, type = 'website', extra = '', no
   const withBrand = `${title} | Ghufran Afzal`;
   // keep titles near Google's ~60-char display limit: drop the brand suffix when it would overflow
   const full = title.includes('Ghufran') || withBrand.length > 62 ? title : withBrand;
+  if (!noindex) {
+    if (full.length < 20 || full.length > 65) todo.push(`${file}: <title> length is ${full.length} chars (aim for 20–65)`);
+    if (!description || description.length < 110 || description.length > 165) {
+      todo.push(`${file}: meta description length is ${(description || '').length} chars (aim for 110–165)`);
+    }
+    checkUnique(seenTitles, full, file);
+    checkUnique(seenDescriptions, description, file);
+  }
   const url = SITE_URL && !noindex ? `${SITE_URL}/${file === 'index.html' ? '' : file}` : '';
   return [
     `<title>${esc(full)}</title>`,
@@ -209,6 +228,25 @@ const articles = fs.readdirSync(p('content/articles')).filter((f) => f.endsWith(
   };
 }).filter((a) => !a.draft).sort((a, b) => b.date.localeCompare(a.date));
 
+const checkSlugs = (items, kind) => {
+  const seen = new Set();
+  items.forEach((item) => {
+    if (seen.has(item.slug)) todo.push(`${kind}: duplicate slug "${item.slug}"`);
+    seen.add(item.slug);
+  });
+};
+checkSlugs(projects, 'content/projects.json');
+checkSlugs(themes, 'content/themes.json');
+checkSlugs(articles, 'content/articles');
+const projectSlugs = new Set(projects.map((pr) => pr.slug));
+articles.forEach((a) => {
+  ['title', 'date', 'category', 'excerpt'].forEach((field) => {
+    if (!a[field]) todo.push(`content/articles/${a.slug}.md: missing required "${field}"`);
+  });
+  if (a.date && !/^\d{4}-\d{2}-\d{2}$/.test(a.date)) todo.push(`content/articles/${a.slug}.md: invalid date "${a.date}" (expected YYYY-MM-DD)`);
+  if (a.project && !projectSlugs.has(a.project)) todo.push(`content/articles/${a.slug}.md: unknown project slug "${a.project}"`);
+});
+
 /* ---------- shared UI builders ---------- */
 function filterBar({ items, order, label, withSearch, noun }) {
   const cats = order.filter((c) => items.some((i) => i.category === c));
@@ -231,7 +269,7 @@ const emptyState = (noun) => `<div class="filter-empty" data-filter-empty hidden
 function media(pr, root, size = 'card') {
   const accent = pr.accent || '#ececee';
   const inner = pr.cover
-    ? `<img class="work-media__cover" src="${root}${pr.cover}" alt="${esc(pr.title)} storefront screenshot" loading="${size === 'hero' ? 'eager' : 'lazy'}" decoding="async">`
+    ? `<img class="work-media__cover" src="${root}${pr.cover}" alt="${esc(pr.coverAlt || `${pr.title} storefront screenshot`)}" loading="${size === 'hero' ? 'eager' : 'lazy'}" decoding="async">`
     : pr.logo
       ? `<img class="work-media__logo" src="${root}${pr.logo}" alt="" loading="${size === 'hero' ? 'eager' : 'lazy'}" decoding="async">`
       : `<div class="work-media__placeholder"><span>${esc(pr.mediaLabel || pr.title)}</span><small>${esc(pr.category)}</small></div>`;
@@ -305,8 +343,8 @@ const out = (f, s) => { write(f, s); written.push(f); };
 
 /* ---- homepage: sync partials + featured work section ---- */
 let home = syncMarkers('index.html', 0, 'home', {
-  title: 'Ghufran Afzal | Shopify Developer & Designer',
-  description: 'Shopify developer building custom, fast, conversion-focused storefronts for ambitious brands. View projects and get in touch.',
+  title: 'Shopify Developer & Designer Portfolio | Ghufran Afzal',
+  description: 'Shopify developer building custom, fast, conversion-focused storefronts for ambitious brands. Explore selected work, theme contributions, and practical guides.',
   // Person structured data: only facts that are on the site (no invented credentials).
   // Add "sameAs" automatically once real social URLs exist in content/site.json.
   extra: `<script type="application/ld+json">${JSON.stringify({
@@ -338,19 +376,19 @@ out('index.html', home);
 
 /* ---- about + contact ---- */
 out('about-us.html', syncMarkers('about-us.html', 0, 'about', {
-  title: 'About Ghufran Afzal — Shopify Developer',
-  description: 'I build Shopify stores that are designed to perform. Learn about my approach, values and background in Shopify development.',
+  title: 'About Ghufran Afzal: Shopify Developer & Designer Portfolio',
+  description: 'Learn how Shopify developer Ghufran Afzal approaches theme development, store improvements, and ecommerce work for growing brands. View selected projects.',
 }));
 out('contact.html', syncMarkers('contact.html', 0, 'contact', {
-  title: 'Contact — Hire a Shopify Developer',
-  description: "Have a Shopify project in mind? Share a few details and I'll get back to you within 24 hours.",
+  title: 'Hire a Shopify Developer | Contact Ghufran Afzal Today',
+  description: "Have a Shopify project in mind? Share your goals and timeline to discuss scope, priorities, and next steps with Ghufran Afzal for your store.",
 }));
 
 /* ---- projects listing ---- */
 out('projects.html', page({
   file: 'projects.html', depth: 0, nav: 'projects',
-  title: 'Shopify Projects & Case Studies',
-  description: 'Selected Shopify projects by Ghufran Afzal: custom themes, store redesigns, performance and conversion work, and integrations.',
+  title: 'Shopify Project Portfolio & Case Studies | Ghufran Afzal',
+  description: 'Selected Shopify projects by Ghufran Afzal, covering custom themes, official theme contributions, store redesigns, performance work, and integrations.',
   css: ['content'], js: ['filters'],
   main: `  <main id="main">
     <section class="page-hero">
@@ -378,7 +416,7 @@ out('projects.html', page({
 /* ---- creator-distributed Shopify themes ---- */
 out('themes.html', page({
   file: 'themes.html', depth: 0, nav: 'themes',
-  title: 'Independent Shopify Themes by Ghufran Afzal',
+  title: 'Shopify Themes for Beauty & Skincare | Ghufran Afzal',
   description: 'Explore Shopify themes designed and distributed directly by Ghufran Afzal, including Lumivane for beauty, skincare, fragrance and wellness brands.',
   css: ['content'],
   main: `  <main id="main">
@@ -397,6 +435,7 @@ out('themes.html', page({
 }));
 
 themes.forEach((theme) => {
+  checkAsset(`themes/${theme.slug} cover`, theme.cover);
   if (!theme.cover) todo.push(`themes/${theme.slug}: add a real theme screenshot for the product and listing pages`);
   theme.presets.forEach((preset) => {
     if (!preset.demoUrl) todo.push(`themes/${theme.slug}: add the ${preset.name} preset demoUrl to enable its preview link`);
@@ -404,15 +443,32 @@ themes.forEach((theme) => {
   const presets = theme.presets.map((preset) => `<li><strong>${esc(preset.name)}</strong> — ${esc(preset.style)}; ${esc(preset.audience)}.</li>`).join('');
   const features = theme.features.map((feature) => `<li>${esc(feature)}</li>`).join('');
   const faq = theme.faq.map((item) => `<h3>${esc(item.question)}</h3><p>${esc(item.answer)}</p>`).join('\n');
+  const themeUrl = SITE_URL ? `${SITE_URL}/themes/${theme.slug}.html` : undefined;
   const ld = {
-    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: theme.title,
-    applicationCategory: 'BusinessApplication', applicationSubCategory: 'Shopify theme', operatingSystem: 'Shopify',
-    description: theme.description, author: { '@type': 'Person', name: site.name },
-    ...(SITE_URL ? { url: `${SITE_URL}/themes/${theme.slug}.html` } : {})
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication', name: theme.title,
+        applicationCategory: 'BusinessApplication', applicationSubCategory: 'Shopify theme', operatingSystem: 'Shopify',
+        description: theme.description, author: { '@type': 'Person', name: site.name },
+        ...(themeUrl ? { url: themeUrl } : {})
+      },
+      {
+        '@type': 'Product', name: `${theme.title} Shopify theme`, description: theme.description,
+        brand: { '@type': 'Brand', name: site.name },
+        ...(SITE_URL && theme.cover ? { image: `${SITE_URL}/${theme.cover}` } : {}),
+        ...(themeUrl ? { url: themeUrl } : {}),
+        offers: {
+          '@type': 'Offer', price: '0.00', priceCurrency: 'USD', availability: 'https://schema.org/InStock',
+          ...(themeUrl ? { url: `${themeUrl}#founding-stores` } : {}),
+          description: `Complimentary single-store license for selected founding merchants. Application and selection required; up to ${theme.launch.places} founding places.`
+        }
+      }
+    ]
   };
   out(`themes/${theme.slug}.html`, page({
     file: `themes/${theme.slug}.html`, depth: 1, nav: 'themes',
-    title: theme.seoTitle || `${theme.title} — Shopify theme`, description: theme.description,
+    title: theme.seoTitle || `${theme.title} — Shopify theme`, description: theme.seoDescription || theme.description,
     css: ['content', 'contact'], js: ['theme-application'],
     seoExtra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
     main: `  <main id="main">
@@ -508,13 +564,15 @@ projects.forEach((pr, idx) => {
     .slice(0, 2)
     .map((item) => item.article);
   if (!pr.liveUrl) todo.push(`projects/${pr.slug}: add liveUrl (button is hidden until set)`);
+  checkAsset(`projects/${pr.slug} cover`, pr.cover);
+  if (!pr.cover) checkAsset(`projects/${pr.slug} logo`, pr.logo);
   if (!pr.cover && pr.logo) todo.push(`projects/${pr.slug}: add a real cover screenshot (currently showing the logo placeholder)`);
   if (!pr.results.length) todo.push(`projects/${pr.slug}: add measurable results (section is hidden until set)`);
   const sec = (title, body) => body ? `<section class="prose-block"><h2>${title}</h2>${body}</section>` : '';
   const list = (arr) => `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   out(`projects/${pr.slug}.html`, page({
     file: `projects/${pr.slug}.html`, depth: 1, nav: 'projects',
-    title: pr.seoTitle || `${pr.title} — Shopify ${pr.category} project`, description: pr.summary,
+    title: pr.seoTitle || `${pr.title} — Shopify ${pr.category} project`, description: pr.seoDescription || pr.summary,
     css: ['content'], js: [],
     main: `  <main id="main">
     <article class="detail">
@@ -564,8 +622,8 @@ projects.forEach((pr, idx) => {
 /* ---- articles listing ---- */
 out('articles.html', page({
   file: 'articles.html', depth: 0, nav: 'articles',
-  title: 'Shopify Development Articles & Case Studies',
-  description: 'Case studies and practical Shopify articles on theme development, Liquid, performance, and integrations.',
+  title: 'Shopify Development Articles & Guides | Ghufran Afzal',
+  description: 'Shopify development articles and case studies on Liquid, theme design, performance, and integrations. Practical guidance for merchants and developers.',
   css: ['content'], js: ['filters'],
   main: `  <main id="main">
     <section class="page-hero">
@@ -600,7 +658,7 @@ articles.forEach((a) => {
   };
   out(`articles/${a.slug}.html`, page({
     file: `articles/${a.slug}.html`, depth: 1, nav: 'articles', type: 'article',
-    title: a.title, description: a.excerpt,
+    title: a.seoTitle || a.title, description: a.seoDescription || a.excerpt,
     seoExtra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
     css: ['content'], js: ['article'],
     main: `  <div class="read-progress" data-read-progress aria-hidden="true"></div>
@@ -661,6 +719,13 @@ if (SITE_URL) {
   todo.push('content/site.json: set "siteUrl" to generate canonical tags and sitemap.xml');
 }
 if (!(site.socials || []).some((s) => s.url)) todo.push('content/site.json: add social URLs (the footer Social column is hidden until at least one is set)');
+checkAsset('content/site.json ogImage', site.ogImage);
+seenTitles.forEach((files, title) => {
+  if (files.length > 1) todo.push(`Duplicate <title> "${title}" in: ${files.join(', ')}`);
+});
+seenDescriptions.forEach((files, desc) => {
+  if (files.length > 1) todo.push(`Duplicate meta description in: ${files.join(', ')}`);
+});
 
 console.log(`Built ${written.length} files (${projects.length} projects, ${articles.length} articles, ${themes.length} themes).`);
 if (todo.length) { console.log('\nRelease checklist:'); todo.forEach((t) => console.log('  - ' + t)); }

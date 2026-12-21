@@ -1,6 +1,7 @@
 [
   {
     "slug": "sr-beauty",
+    "seoDescription": "A custom Shopify storefront for SR Beauty's 4,000+ products, combining B2B and B2C shopping with business features and responsive product discovery.",
     "title": "SR Beauty",
     "category": "Custom Theme",
     "featured": true,
@@ -53,6 +54,7 @@
   },
   {
     "slug": "susanna-falken",
+    "seoDescription": "A Shopify audit and optimization for Susanna Falken, addressing speed and cart issues while refining the shopping journey with conversion-focused improvements.",
     "title": "Susanna Falken",
     "category": "Performance & CRO",
     "featured": true,
@@ -103,6 +105,7 @@
   },
   {
     "slug": "vapegala",
+    "seoDescription": "A Shopify store redesign for VAPEGALA, improving page layouts and visual consistency to create a cohesive product browsing and shopping experience.",
     "title": "VAPEGALA",
     "category": "Store Redesign",
     "featured": true,
@@ -148,6 +151,7 @@
   },
   {
     "slug": "patrice",
+    "seoDescription": "Shopify performance and conversion work for Patrice Fransez, refining storefront usability and customer interactions across product discovery and cart.",
     "title": "Patrice Fransez",
     "category": "Performance & CRO",
     "featured": true,
@@ -229,6 +233,7 @@
   },
   {
     "slug": "career-counselors",
+    "seoDescription": "Custom website development for Career Counselors, presenting services and study options with structured content that helps visitors understand their next steps.",
     "title": "Career Counselors",
     "category": "Custom Web Development",
     "featured": false,
@@ -274,6 +279,7 @@
   },
   {
     "slug": "study-abroad-by-trc",
+    "seoDescription": "Custom Shopify website development for an education consultancy, organizing study abroad services and helping prospective students find key information.",
     "title": "Study Abroad by TRC",
     "category": "Custom Web Development",
     "featured": false,
@@ -319,6 +325,8 @@
   },
   {
     "slug": "the-royal-consultants",
+    "seoTitle": "The Royal Consultants Shopify Website | Portfolio Work",
+    "seoDescription": "A custom website for The Royal Consultants, with clear service information, structured pages, and an intuitive experience for prospective consulting clients.",
     "title": "The Royal Consultants",
     "category": "Custom Web Development",
     "featured": false,
@@ -440,6 +448,7 @@
       "Lumin is available to merchants through the official Shopify Theme Store."
     ],
     "seoTitle": "Lumin Shopify Theme Development Contribution | Portfolio",
+    "seoDescription": "Shopify theme development contribution for Lumin, a creator-focused theme with image-led storytelling, flexible sections, and product discovery tools.",
     "contribution": "I contributed to the development of Lumin as part of the theme project. This entry describes the theme’s public positioning and capabilities; the feature list reflects the published theme as a whole.",
     "highlights": [
       "Designed for creators, artists, and visual brands",
@@ -484,6 +493,7 @@
       "Nexa is available to merchants through the official Shopify Theme Store."
     ],
     "seoTitle": "Nexa Shopify Theme Development Contribution | Portfolio",
+    "seoDescription": "Shopify theme development contribution for Nexa, an activewear theme with Online Store 2.0 layouts, product filters, and apparel collection browsing tools.",
     "contribution": "I contributed to the development of Nexa as part of the theme project. This entry describes the theme’s public positioning and capabilities; the feature list reflects the published theme as a whole.",
     "highlights": [
       "Designed for gymwear, activewear, and fitness apparel",

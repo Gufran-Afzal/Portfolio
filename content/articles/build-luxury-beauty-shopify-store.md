@@ -1,5 +1,7 @@
 ---
 title: How to Build a Luxury Beauty Shopify Store: Design, Features and Shopping Experience
+seoTitle: Luxury Beauty Shopify Store: Design & Launch Guide
+seoDescription: Build a luxury beauty Shopify store with a consistent identity, informative product pages, mobile usability, accessible design, and a tested launch journey.
 date: 2026-12-15
 category: Liquid & Themes
 tags: luxury beauty Shopify store, beauty ecommerce, Shopify theme, skincare store design, mobile shopping

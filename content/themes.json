@@ -5,11 +5,13 @@
     "category": "Shopify Theme",
     "status": "Founding store applications",
     "summary": "A Shopify theme for beauty, skincare, fragrance and wellness brands, with three distinct presets and detailed setup documentation.",
-    "seoTitle": "Lumivane Shopify Theme for Beauty & Wellness",
+    "seoTitle": "Shopify Theme for Beauty | Lumivane by Ghufran Afzal",
+    "seoDescription": "Explore Lumivane, a Shopify theme for beauty, skincare, fragrance, and wellness brands, with product storytelling, discovery, and guided setup documentation.",
     "description": "Lumivane is a Shopify theme designed for beauty and wellness brands that need clear product storytelling, flexible storefront sections, and practical shopping features. It is distributed directly by its creator.",
     "accent": "#e8e9ec",
     "mediaLabel": "Lumivane",
     "cover": "assets/img/themes/lumivane.webp",
+    "coverAlt": "Lumivane Shopify theme homepage for beauty and skincare brands, showing a product-led storefront",
     "docsUrl": "https://gufran-afzal.github.io/Lumivane-Docs/",
     "presets": [
       {

@@ -1,5 +1,6 @@
 ---
 title: Responsive Shopify images with image_tag, done properly
+seoDescription: Learn how to render responsive Shopify images with Liquid image_tag, sizes, and loading priority to improve delivery across devices for theme developers.
 date: 2026-09-12
 category: Performance
 tags: Images, Liquid, Core Web Vitals

@@ -1,5 +1,6 @@
 ---
 title: Shopify apps vs custom code: how I decide
+seoDescription: Compare Shopify apps and custom code by project cost, maintenance, flexibility, and risk so you can choose a practical solution for your store from the start.
 date: 2026-07-30
 category: Apps & Integrations
 tags: Apps, Strategy, Performance

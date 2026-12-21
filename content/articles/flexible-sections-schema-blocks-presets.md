@@ -1,5 +1,6 @@
 ---
 title: Building flexible theme sections: schema, blocks and presets
+seoDescription: Learn how Shopify section schema, blocks, and presets fit together to create reusable theme sections that merchants can customize safely in the Theme Editor.
 date: 2026-08-29
 category: Liquid & Themes
 tags: Sections, Theme editor, Liquid
